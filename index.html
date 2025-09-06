@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Dirgapreety</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #0a0a0f, #000);
+      color: #fff;
+      font-family: "Orbitron", sans-serif;
+      overflow-x: hidden;
+      flex-direction: column;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .typing {
+      font-size: 2.5rem;
+      font-weight: bold;
+      background: linear-gradient(270deg, #ff0080, #00f5ff, #00ff95, #0077ff, #ffea00);
+      background-size: 600% 600%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      white-space: pre-line;
+      border-right: 3px solid #fff;
+      display: inline-block;
+      overflow: hidden;
+      animation: blinkCursor 0.8s infinite, rainbowGlow 6s ease infinite, neonFlicker 2s infinite alternate;
+      text-shadow: 0 0 10px #00ffe0, 0 0 20px #00f5ff, 0 0 40px #ff00ff;
+    }
+
+    @keyframes blinkCursor {
+      50% { border-color: transparent; }
+    }
+
+    @keyframes rainbowGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes neonFlicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.7; text-shadow: none; }
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: none;
+      opacity: 0;
+    }
+
+    .btn {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #fff;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff0080, #00f5ff, #00ff95, #0077ff, #ffea00);
+      background-size: 600% 600%;
+      animation: rainbowGlow 6s ease infinite, glowPulse 2s infinite alternate;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #00ffe0, 0 0 50px #ff0080 inset;
+    }
+
+    .fade-in {
+      display: block !important;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .channels {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+      display: none;
+    }
+
+    .channels a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff0080, #00f5ff, #00ff95, #0077ff, #ffea00);
+      background-size: 600% 600%;
+      animation: rainbowGlow 6s ease infinite, glowPulse 2s infinite alternate;
+    }
+
+    .channels a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,255,200,0.6);
+    }
+
+    .channels.fade-in {
+      display: flex !important;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    .products {
+      display: none;
+      opacity: 0;
+      margin-top: 40px;
+      max-width: 900px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .products.show {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,255,200,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(0,255,200,0.3);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(270deg, #ff0080, #00f5ff, #00ff95, #0077ff, #ffea00);
+      background-size: 600% 600%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rainbowGlow 6s ease infinite, neonFlicker 3s infinite alternate;
+      text-shadow: 0 0 10px #00ffe0, 0 0 20px #00f5ff, 0 0 40px #ff00ff;
+    }
+
+    .card p, .card ul {
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .order-btn {
+      display: inline-block;
+      margin: 10px 5px 0 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff0080, #00f5ff, #00ff95, #0077ff, #ffea00);
+      background-size: 600% 600%;
+      animation: rainbowGlow 6s ease infinite, glowPulse 2s infinite alternate;
+    }
+
+    .order-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0,255,200,0.6);
+    }
+
+    @keyframes glowPulse {
+      from { box-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffe0 inset; }
+      to { box-shadow: 0 0 25px #00ffea, 0 0 50px #ff0080 inset; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="typing" id="typing"></div>
+    <div class="buttons" id="buttons">
+      <button class="btn" id="produkBtn">PRODUK</button>
+    </div>
+
+    <!-- Channels -->
+    <nav class="channels" id="channels">
+      <a href="https://t.me/KinkDirga" target="_blank">Kontak Owner</a>
+      <a href="https://t.me/Excation99" target="_blank">Info Channel</a>
+    </nav>
+  </div>
+
+  <!-- Produk list -->
+  <div class="products" id="products">
+    <div class="card">
+      <h3>PARTNER 30K DIRGA</h3>
+      <p>- 🍽GET FUNC<br>- 🍽GET BASE TANPA ENC<br>- 🍽GET HTML PAYMENT + TUTOR JADI LINK WEB<br>- 🍽GET GB JASHER<br>- 🍽GET ADMIN GB<br>- 🍽GET ADMIN CH<br>- 🍽GET TUTORIAL PASANG FUNC<br>-🍽GET SC JASHER ( NO ENC )<br>- 🍽GET RESELLER EXCATION<br>- 🍽GET FREE UP DARKCRASH<br>- 🍽GET FREE UP FLOID<br>- 🍽GET FUNCTION PRIVAT<br>- 🍽GET CODE HTML<br>- 🍽GET MURID BANNED<br>- 🍽GET MURID BANNED CHANNEL<br>-🍽GET MURID UNBAND<br>-🍽GET MURID UNBAND CHANNEL<br>-🍽DIBANTU BALIK MODAL<br>ASALKAN USAHA</p>
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/Xannarr" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>PARTNER 150K DIRGA</h3>
+      <p>- 🍽GET FUNC<br>- 🍽GET BASE TANPA ENC<br>- 🍽GET HTML PAYMENT + TUTOR JADI LINK WEB<br>- 🍽GET GB JASHER<br>- 🍽GET ADMIN GB<br>- 🍽GET ADMIN CH<br>- 🍽GET TUTORIAL PASANG FUNC<br>-🍽GET SC JASHER ( NO ENC )<br>- 🍽GET FULL UP SASUKE<br>- 🍽GET FREE UP OTAX<br>-🍽 GET RESELLER EXCATION<br>-🍽 GET SC VOID 2X UP<br>-🍽 GET MUDID BANNED<br>-🍽 GET RESELLER DEWA INVICTUS<br>-🍽 GET RESELLER PROJECT SC<br>-🍽 GET RESELLER MODUL CRASH<br>- 🍽 GET MURID UNBAND CHANNEL<br>- 🍽GET MURBANNED CHANNEL<br>-🍽GET MURID UNBAND CHANNEL<br>-🍽GET ADMIN CH<br>-🍽DIBANTU BALIK MODAL<br>ASALKAN USAHA DIPROMOSIKAN 24 JAM</p>
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>MURID BANNED 20K</h3> 
+      <ul> 
+        <li>👑 GET MT ONE REPORT</li>
+        <li>👑 GET MURID BANNED CHANNEL</li>
+        <li>👑 GROUP BANNED</li>
+        <li>👑 MT NEW HARD</li>
+        <li>👑 APK FC NEW</li>
+        <li>👑 MT TINJAU TO PERMA</li>
+        <li>👑 DAPAT TUTORIAL BANNED</li>
+        <li>👑 DI KAWAL SAMPAI BISA</li>
+      </ul>
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a>
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a>
+    </div>
+
+    <div class="card"> 
+      <h3>Script VOID</h3> 
+      <ul> 
+        <li>No Update: Rp 70K</li> 
+        <li>Full Update: Rp 130K</li> 
+        <li>Reseller SC: Rp 150K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a> 
+    </div> 
+    <div class="card"> 
+      <h3>Script Otax</h3> 
+      <ul> 
+        <li>No Update: Rp 30K</li> 
+        <li>Full Update Rp 50K</li> 
+        <li>Reseller Script Rp 60K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a> 
+    </div> 
+    <div class="card"> 
+      <h3>Script Sasuke Crash</h3> 
+      <ul> 
+        <li>35K NO UPDATE</li> 
+        <li>60K FULL UPDATE MANEN</li> 
+        <li>80K RESS FULL UP</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a> 
+    </div> 
+
+    <div class="card"> 
+      <h3>Script TREDICT INVICTUS</h3> 
+      <ul> 
+        <li>Free Update 3x: Rp 70K</li> 
+        <li>Full Update: Rp 100K</li> 
+        <li>Reseller SC: Rp 130K</li> 
+      </ul> 
+      <a class="order-btn" href="https://files.catbox.moe/2l3tmx.jpg" target="_blank">Order</a> 
+      <a class="order-btn" href="https://t.me/KinkDirga" target="_blank">Hubungi</a> 
+    </div> 
+  </div>
+
+  <script>
+    const text = ["WELCOME TO", "MARKET DIRGA"];
+    let i = 0, j = 0;
+    const speed = 100;
+    const typingElement = document.getElementById("typing");
+    const buttons = document.getElementById("buttons");
+    const produkBtn = document.getElementById("produkBtn");
+    const products = document.getElementById("products");
+    const channels = document.getElementById("channels");
+
+    function typeWriter() {
+      if (i < text.length) {
+        if (j < text[i].length) {
+          typingElement.textContent += text[i][j];
+          j++;
+          setTimeout(typeWriter, speed);
+        } else {
+          typingElement.textContent += "\n";
+          i++;
+          j = 0;
+          setTimeout(typeWriter, 500);
+        }
+      } else {
+        typingElement.style.borderRight = "none";
+        buttons.classList.add("fade-in");
+        channels.classList.add("fade-in");
+      }
+    }
+
+    produkBtn.addEventListener("click", () => {
+      products.classList.add("show");
+      window.scrollTo({ top: products.offsetTop, behavior: "smooth" });
+    });
+
+    window.onload = typeWriter;
+  </script>
+</body>
+</html>
